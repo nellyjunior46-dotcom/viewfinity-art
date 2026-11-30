@@ -24,18 +24,32 @@
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
- const b=document.getElementById('vf-wedding-film-play');
  const frame=document.getElementById('vf-wedding-film-frame');
- if(!b||!frame)return;
- b.addEventListener('click',function(){
+ const play=document.getElementById('vf-wedding-film-play');
+ if(!frame||!play)return;
+ let started=false;
+ function startFilm(){
+  if(started)return;
+  started=true;
+  if(observer)observer.disconnect();
   const iframe=document.createElement('iframe');
-  iframe.title='Temporary wedding film layout preview — The Wedding Photographer';
-  iframe.src='https://www.youtube-nocookie.com/embed/Rxn6q6jHihA?autoplay=1&rel=0&playsinline=1';
-  iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  iframe.title='Temporary wedding film preview — YouTube';
+  iframe.src='https://www.youtube-nocookie.com/embed/Rxn6q6jHihA?autoplay=1&mute=1&playsinline=1&rel=0';
+  iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
   iframe.referrerPolicy='strict-origin-when-cross-origin';
   iframe.allowFullscreen=true;
   frame.replaceChildren(iframe);
- },{once:true});
+ }
+ let observer=null;
+ play.addEventListener('click',startFilm,{once:true});
+ if('IntersectionObserver' in window){
+  observer=new IntersectionObserver(function(entries){
+   if(entries.some(function(entry){return entry.isIntersecting;}))startFilm();
+  },{threshold:0.3});
+  observer.observe(frame);
+ }else{
+  startFilm();
+ }
 });
 </script>
 <section class="vf-wedding-packages shell" aria-labelledby="vf-wedding-collection"><div class="vf-wedding-packages-heading"><h2 class="eyebrow" id="vf-wedding-collection">WEDDING PACKAGES / THE COLLECTION</h2><span>FOUR PACKAGES</span></div><div class="vf-wedding-tier-list"><article class="vf-wedding-tier" id="wedding-essential" aria-labelledby="wedding-essential-title"><figure class="vf-wedding-photo"><img src="/charges/media/wedding-essential.webp" alt="Wedding couple embracing in warm sunlight — Essential package" width="744" height="550" loading="lazy" decoding="async"></figure>
